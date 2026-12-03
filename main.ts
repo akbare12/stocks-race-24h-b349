@@ -15,6 +15,7 @@ const WEIGHTS: ReadonlyArray<readonly [string, bigint]> = [
   ['TSLAX', 17n],
 ];
 const REBALANCE_EVERY = 355; // bars between sleeve rebalances
+const PACER_SYMBOL = 'SPYX'; // pacer flips ride the index leg
 const PACER_EVERY = 6; // bars between small SPYX pacer flips
 const PACER_MIC = 4_500_000n; // $4.50 pacer flip size
 const FILLED_TARGET = 26; // pacer runs until this many fills are banked
@@ -117,8 +118,8 @@ await runBars({
     // Pacer: small alternating SPYX flips every 6 bars until 26 fills
     // are banked, so the trade-count guardrail is met early and cheap.
     if (batch.seq % PACER_EVERY === 0 && filledCount < FILLED_TARGET) {
-      if (pacerCount % 2 === 0) pushBuy('SPYX', PACER_MIC);
-      else pushSell('SPYX', PACER_MIC);
+      if (pacerCount % 2 === 0) pushBuy(PACER_SYMBOL, PACER_MIC);
+      else pushSell(PACER_SYMBOL, PACER_MIC);
       pacerCount += 1;
     }
     return orders;
